@@ -1,0 +1,84 @@
+#Problem 01:
+----------------
+
+x=int(input("Enter first number:"))
+y=int(input("Enter first number:")) 
+z=int(input("Enter first number:"))  
+
+if(x>y and x>z):
+ print("Largest number:",x)
+elif(y >= x and y >= z):
+ print("Largest number:",y)
+else:
+ print("Largest number:",z)
+
+
+#Problem 02: 
+----------------
+
+Number = int(input("Enter an integer number: "))
+
+def khan(Value):
+    Value = abs(Value)
+    Count = 0
+    Sum = 0
+    
+    if Value == 0:
+        return 1, 0
+
+    while Value > 0:
+        Digit = Value % 10
+        Sum = Sum + Digit
+        Count = Count + 1
+        Value = Value // 10
+
+    return Count, Sum
+Digits, Total = khan(Number)
+print("Total number of digits:", Digits)
+print("Sum of digits:", Total)
+
+#Problem 03:
+-----------  
+
+def BubbleSort(List):
+    Length = len(List)
+
+    for i in range(Length - 1):
+        for j in range(Length - i - 1):
+            if List[j] > List[j + 1]:
+                # Swap the elements
+                Temp = List[j]
+                List[j] = List[j + 1]
+                List[j + 1] = Temp
+
+def BinarySearch(List, Target):
+    Start = 0
+    End = len(List) - 1
+
+    while Start <= End:
+        Mid = (Start + End) // 2
+
+        if List[Mid] == Target:
+            return Mid
+        elif List[Mid] < Target:
+            Start = Mid + 1
+        else:
+            End = Mid - 1
+
+    return -1
+
+Numbers = list(map(int, input("Enter the list of integers: ").split()))
+Value = int(input("Enter the value to search: "))
+
+BubbleSort(Numbers)
+
+Result = BinarySearch(Numbers, Value)
+
+print("Sorted list:", Numbers)
+
+if Result != -1:
+    print("Value found at index:", Result)
+else:
+    print("Value not found in the list")
+
+
